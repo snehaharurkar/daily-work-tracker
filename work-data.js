@@ -4,6 +4,16 @@
 
 window.WORK_LOG = [
   {
+    date: "2026-11-28",
+    title: "Social Media Manager — Telegram Integration",
+    summary:
+      "Worked on Telegram integration updates in the Social Media Manager web application.",
+    type: "Live Web App",
+    kind: "app",
+    url: "https://kaleidoscopic-granita-e8cc8a.netlify.app/",
+    sourceLabel: "kaleidoscopic-granita-e8cc8a.netlify.app",
+  },
+  {
     date: "2026-11-27",
     title: "Social Media Manager — Telegram Integration",
     summary:
