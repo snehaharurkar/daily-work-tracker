@@ -1,9 +1,9 @@
-// Daily Work Log Data
-// To add a new day's work later, simply add a new object to this array.
-// Entries are automatically grouped by date and sorted newest-first.
+// Daily Work Log Data (initial seed & offline fallback)
+// Live edits made in the web app are persisted in Netlify Blobs via /api/entries.
 
 window.WORK_LOG = [
   {
+    id: "seed-2026-11-28",
     date: "2026-11-28",
     title: "Social Media Manager — Telegram Integration",
     summary:
@@ -14,6 +14,7 @@ window.WORK_LOG = [
     sourceLabel: "kaleidoscopic-granita-e8cc8a.netlify.app",
   },
   {
+    id: "seed-2026-11-27",
     date: "2026-11-27",
     title: "Social Media Manager — Telegram Integration",
     summary:
@@ -24,6 +25,7 @@ window.WORK_LOG = [
     sourceLabel: "kaleidoscopic-granita-e8cc8a.netlify.app",
   },
   {
+    id: "seed-2026-11-26",
     date: "2026-11-26",
     title: "Social Media Manager",
     summary:
@@ -34,6 +36,7 @@ window.WORK_LOG = [
     sourceLabel: "kaleidoscopic-granita-e8cc8a.netlify.app",
   },
   {
+    id: "seed-2026-11-25",
     date: "2026-11-25",
     title: "Social Media Manager",
     summary:
@@ -44,6 +47,7 @@ window.WORK_LOG = [
     sourceLabel: "kaleidoscopic-granita-e8cc8a.netlify.app",
   },
   {
+    id: "seed-2026-11-23",
     date: "2026-11-23",
     title: "Free AI Coding Tokens for Claude",
     summary:
@@ -54,6 +58,7 @@ window.WORK_LOG = [
     sourceLabel: "free-ai-coding-tokens-guide.pdf",
   },
   {
+    id: "seed-2026-11-20",
     date: "2026-11-20",
     title: "YouTube Connection to Claude",
     summary:
@@ -64,6 +69,7 @@ window.WORK_LOG = [
     sourceLabel: "youtube-claude-composio-guide.pdf",
   },
   {
+    id: "seed-2026-11-19",
     date: "2026-11-19",
     title: "Instagram Connection to Claude",
     summary:

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Work Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-top">
+          <div>
+            <p class="eyebrow">Office Work Log</p>
+            <h1 class="site-title">Daily Work Tracker</h1>
+          </div>
+          <button type="button" class="add-work-btn" id="add-work-btn">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M8 3.25V12.75M3.25 8H12.75"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Add Work
+          </button>
+        </div>
+        <p class="site-subtitle">
+          A clean daily record of completed guides, integrations, and live projects.
+        </p>
+        <div class="summary-strip" id="summary-strip" aria-label="Work summary"></div>
+        <p class="docs-reference">
+          <span class="docs-reference-label">Docs Archive:</span>
+          <a
+            class="docs-reference-link"
+            href="https://drive.google.com/drive/folders/1PEF0pmzTnfoC1tjVPyAzUnTy1zEHmwRh?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Drive link for the docs
+            <span class="docs-reference-arrow" aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </header>
+
+      <main class="timeline-section" aria-label="Daily work timeline">
+        <p class="status-banner" id="status-banner" hidden></p>
+        <ol class="timeline" id="timeline"></ol>
+      </main>
+
+      <footer class="site-footer">
+        <p id="footer-note">Click any entry to open its live app or guide.</p>
+      </footer>
+    </div>
+
+    <dialog class="entry-dialog" id="entry-dialog" aria-labelledby="dialog-title">
+      <form class="entry-form" id="entry-form" method="dialog" novalidate>
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="dialog-title">Add Work Entry</h2>
+          <button
+            type="button"
+            class="dialog-close-btn"
+            id="dialog-close-btn"
+            aria-label="Close dialog"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="form-row-2">
+          <label class="form-field">
+            <span class="form-label">Date</span>
+            <input type="date" id="field-date" name="date" required />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Category</span>
+            <select id="field-kind" name="kind">
+              <option value="app">Live Web App</option>
+              <option value="guide">Guide / Docs</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span class="form-label">Title</span>
+          <input
+            type="text"
+            id="field-title"
+            name="title"
+            required
+            placeholder="e.g., Social Media Manager — Telegram Integration"
+          />
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Type Badge</span>
+          <input
+            type="text"
+            id="field-type"
+            name="type"
+            placeholder="e.g., Live Web App or PDF Guide · 6 pages"
+          />
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Link URL</span>
+          <input
+            type="text"
+            id="field-url"
+            name="url"
+            required
+            placeholder="https://... or ./guides/file.pdf"
+          />
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Summary</span>
+          <textarea
+            id="field-summary"
+            name="summary"
+            rows="3"
+            required
+            placeholder="Brief description of what you worked on..."
+          ></textarea>
+        </label>
+
+        <p class="form-error" id="form-error" hidden></p>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn-secondary" id="dialog-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-primary" id="dialog-save-btn">Save Entry</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="entry-dialog is-compact" id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <div class="entry-form">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="delete-dialog-title">Delete Work Entry</h2>
+          <button
+            type="button"
+            class="dialog-close-btn"
+            id="delete-close-btn"
+            aria-label="Close dialog"
+          >
+            ×
+          </button>
+        </div>
+        <p class="delete-copy" id="delete-copy">
+          Are you sure you want to remove this entry from the tracker?
+        </p>
+        <p class="form-error" id="delete-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn-secondary" id="delete-cancel-btn">Cancel</button>
+          <button type="button" class="btn-danger" id="delete-confirm-btn">Delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./work-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
